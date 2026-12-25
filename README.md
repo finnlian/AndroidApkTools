@@ -20,7 +20,7 @@ GitHub 的 **Code → Download ZIP** 下载的是工程源码，不含预编译�
 
 ## 多渠道打包 JSON 示例
 
-[下载 channelConfig.json](https://github.com/finnlian/AndroidApkTools/releases/download/v0.0.1/channelConfig.json) · [查看示例文件](examples/channelConfig.json) · [字段说明和输出示例](使用文档.md#多渠道打包)
+[下载 channelConfig.json](https://github.com/finnlian/AndroidApkTools/releases/latest/download/channelConfig.json) · [查看示例文件](examples/channelConfig.json) · [字段说明和输出示例](使用文档.md#多渠道打包)
 
 在「多渠道打包」中选择已通过 v2 签名的 APK、下载的 JSON 文件和输出目录，点击「开始打包」。示例会生成小米、华为、OPPO、vivo 和官网五个渠道包。在「APK 签名」中开启「签名后多渠道打包」也可使用同一份配置。
 
@@ -54,6 +54,12 @@ val partnerKey = WalleChannelReader.get(context, "partnerKey") // demo_honor
 ```
 
 **安全提示**  任何拿到 APK 的人都能读取这些信息。请勿在 `extraInfo` 中存放密码、私钥或访问令牌。
+
+## 第三方开源许可
+
+点击应用左下角「关于 → 第三方开源许可」可离线查阅，也可查看[第三方许可清单](THIRD_PARTY_NOTICES.md)。在「关于 → 显示工具目录」中可找到 Android 原版声明和 Java 各模块的许可。
+
+[最新发布页](https://github.com/finnlian/AndroidApkTools/releases/latest)同时提供应用、渠道样例、许可清单、校验文件和对应的 Java 源码归档。普通用户只需下载应用 ZIP。构建 Java 运行时请参照归档中的 `doc/building.md` 构建 JDK，再使用本项目的 `scripts/prepare_tools.sh` 生成裁剪版。
 
 ## 从源码构建
 
@@ -109,7 +115,6 @@ Xcode 通过 Copy Bundle Resources 将 `Resources/tools` 整体复制到 `Conten
 | `walle-cli-all.jar` | Walle CLI 1.1.6，批量写入渠道信息 |
 | `runtime/` | macOS arm64 JDK 17，通过 jlink 裁剪，含 Java、keytool 和运行库 |
 
-准备完成后，Android 工具声明位于 `Resources/tools/NOTICE.txt`，Java 许可位于 `Resources/tools/runtime/legal`，Walle 相关声明位于 JAR 内的 `META-INF`。
+Walle 原始声明位于 JAR 内的 `META-INF`。内嵌的 org.json 20080701 另附 [JSON License](licenses/JSON-20080701-LICENSE.txt)。打包时会校验工具文件、Android 原始声明和随包许可。
 
-
-发布包使用 [Amazon Corretto 17.0.21.1.2](https://github.com/corretto/corretto-17/releases/tag/17.0.21.1.2) 的 macOS arm64 版。对应的 [OpenJDK 源码](https://github.com/corretto/corretto-17/archive/refs/tags/17.0.21.1.2.tar.gz) 按 GPLv2 及适用的 Classpath Exception 等条款提供。运行时裁剪参数见 `scripts/prepare_tools.sh`。渠道工具使用 [Walle 1.1.6](https://github.com/Meituan-Dianping/walle/tree/v1.1.6) 官方发行包。
+发布包使用 [Amazon Corretto 17.0.21.1.2](https://github.com/corretto/corretto-17/releases/tag/17.0.21.1.2) 的 macOS arm64 版。对应的 [OpenJDK 源码](https://github.com/corretto/corretto-17/archive/refs/tags/17.0.21.1.2.tar.gz) 按 GPLv2 及适用的 Classpath Exception 等条款提供。运行时裁剪参数见 [scripts/prepare_tools.sh](scripts/prepare_tools.sh)，工具校验值见 [scripts/tools.sha256](scripts/tools.sha256)。渠道工具使用 [Walle 1.1.6](https://github.com/Meituan-Dianping/walle/tree/v1.1.6) 官方发行包。

@@ -12,14 +12,14 @@ typedef Channels = ({String config, String directory});
 /// 仅使用随应用安装的工具。测试可通过 [root] 注入同样的目录结构。
 class ApkTools {
   /// [log] 接收脱敏后的任务信息，[root] 默认从当前 macOS 可执行文件定位。
-  ApkTools(this.log, {String? root})
-    : root =
-          root ??
-          p.join(
-            p.dirname(p.dirname(Platform.resolvedExecutable)),
-            'Resources',
-            'tools',
-          );
+  ApkTools(this.log, {String? root}) : root = root ?? bundledRoot;
+
+  /// 工具和第三方许可都从当前应用包内定位。
+  static String get bundledRoot => p.join(
+    p.dirname(p.dirname(Platform.resolvedExecutable)),
+    'Resources',
+    'tools',
+  );
 
   final String root;
   final void Function(String) log;

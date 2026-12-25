@@ -39,12 +39,7 @@ else
 fi
 (
   cd "$stage"
-  shasum -a 256 -c <<'HASHES'
-e655c5284ee1fc2916ccca2ed3217c4be227a8284fdb9218308c9cf431ef222c  walle-cli-all.jar
-00ef9948f843fe395d2440ae3ef41405b8040a6d5d46493bd1902ac0ee6deae7  apksigner.jar
-ea862f622391afb05568179f5dbe941a6ecbc19238e9819d14747296190e8a44  zipalign
-69b917311a74be27d934c5d6b4341466c017dd2c1aa961940bf5791a7dbc95c2  lib64/libc++.dylib
-HASHES
+  shasum -a 256 -c "$root/scripts/tools.sha256"
 )
 "$jdk/bin/jlink" \
   --add-modules java.base,java.sql,jdk.crypto.ec,jdk.charsets,jdk.unsupported,jdk.zipfs \

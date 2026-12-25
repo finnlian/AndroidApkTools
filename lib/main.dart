@@ -1,13 +1,19 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'fields.dart';
+import 'third_party.dart';
 import 'tool_forms.dart';
 import 'workspace.dart';
 
 /// 启动本地桌面工具箱。
-void main() => runApp(const Toolbox());
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(bundledLicenses);
+  runApp(const Toolbox());
+}
 
 /// 桌面应用主题和中文本地化。
 class Toolbox extends StatelessWidget {
@@ -183,7 +189,7 @@ class _WorkbenchState extends State<Workbench> {
   void _dependencies() => showDialog<void>(
     context: context,
     builder: (context) => AlertDialog(
-      title: const Text('内置工具'),
+      title: const Text('关于 APK 工具箱'),
       content: Text(
         [
           'Android Build Tools 35.0.0 · apksigner / zipalign',
@@ -193,6 +199,16 @@ class _WorkbenchState extends State<Workbench> {
         ].join('\n\n'),
       ),
       actions: [
+        TextButton(
+          onPressed: () =>
+              desktop.invokeMethod('reveal', {'path': w.tools.root}),
+          child: const Text('显示工具目录'),
+        ),
+        TextButton(
+          onPressed: () =>
+              showLicensePage(context: context, applicationName: 'APK 工具箱'),
+          child: const Text('第三方开源许可'),
+        ),
         TextButton(
           onPressed: () => Navigator.pop(context),
           child: const Text('关闭'),
@@ -326,7 +342,10 @@ class _WorkbenchState extends State<Workbench> {
                   style: const TextStyle(fontSize: 13, color: muted),
                 ),
                 const Spacer(),
-                const Icon(Icons.info_outline_rounded, size: 17, color: muted),
+                const Text(
+                  '关于',
+                  style: TextStyle(fontSize: 13, color: primary),
+                ),
               ],
             ),
           ),

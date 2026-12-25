@@ -23,7 +23,16 @@ tools="$app/Contents/Resources/tools"
 for file in zipalign runtime/bin/java runtime/bin/keytool; do
   test -x "$tools/$file" || { echo "缺少可执行工具 $file" >&2; exit 1; }
 done
-for file in apksigner.jar walle-cli-all.jar lib64/libc++.dylib runtime/lib/modules; do
+# 以最终副本为准，防止复用旧资源时跳过准备阶段的工具与许可校验。
+manifest="$PWD/scripts/tools.sha256"
+(cd "$tools" && shasum -a 256 -c "$manifest")
+assets="$app/Contents/Frameworks/App.framework/Resources/flutter_assets"
+for file in THIRD_PARTY_NOTICES.md licenses/*.txt; do
+  cmp "$file" "$assets/$file" || { echo "随包许可缺失或与源码不一致 $file" >&2; exit 1; }
+done
+test -s "$assets/NOTICES.Z"
+grep -q 'Copyright (c) 2008 JSON.org' "$assets/licenses/JSON-20080701-LICENSE.txt"
+for file in runtime/lib/modules runtime/legal/java.base/{LICENSE,ADDITIONAL_LICENSE_INFO,ASSEMBLY_EXCEPTION}; do
   test -s "$tools/$file" || { echo "缺少内置依赖 $file" >&2; exit 1; }
 done
 mkdir -p dist
