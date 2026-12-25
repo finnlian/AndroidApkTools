@@ -2,6 +2,14 @@
 
 面向 Apple Silicon Mac 的 Flutter 桌面应用。APK 签名、签名验证、Walle 多渠道打包和 Keystore 生成各有独立入口。详见[使用文档](使用文档.md)。
 
+## 使用声明
+
+**本项目仅供个人学习使用。** 未经相应权利人许可，不得将本项目的原创代码、文档或应用用于商业用途。
+
+- 仅可处理你有权操作的 APK、证书和密钥。不得擅自修改、重新签名或分发他人应用，不得冒用他人签名身份。
+- [内置的第三方组件](#内置依赖)适用各自的许可条款。本声明不改变这些许可授予的权利或规定的义务。
+- 本工具按现状提供。请在操作前备份原始 APK 和密钥库，妥善保管私钥与密码，并在使用或分发前核验签名。使用者应依法对自己的操作和分发行为负责。
+
 ## 下载使用
 
 [下载 macOS Apple Silicon 版](https://github.com/finnlian/AndroidApkTools/releases/latest/download/AndroidApkTools-macos-arm64.zip) · [发布记录和校验文件](https://github.com/finnlian/AndroidApkTools/releases)
@@ -15,6 +23,37 @@ GitHub 的 **Code → Download ZIP** 下载的是工程源码，不含预编译�
 [下载 channelConfig.json](https://github.com/finnlian/AndroidApkTools/releases/download/v0.0.1/channelConfig.json) · [查看示例文件](examples/channelConfig.json) · [字段说明和输出示例](使用文档.md#多渠道打包)
 
 在「多渠道打包」中选择已通过 v2 签名的 APK、下载的 JSON 文件和输出目录，点击「开始打包」。示例会生成小米、华为、OPPO、vivo 和官网五个渠道包。在「APK 签名」中开启「签名后多渠道打包」也可使用同一份配置。
+
+### 用 `extraInfo` 写入渠道扩展信息
+
+`extraInfo` 是每个渠道可选的 JSON 对象，与 `channel`、`alias` 同级。它可以包含多个自定义键值对，键和值都使用字符串。Walle 会把这些信息写入对应的 APK。如果应用只需要渠道名，可以省略整个 `extraInfo`。
+
+下面的配置为荣耀渠道添加了一个合作方标识。
+
+```json
+{
+  "channelInfoList": [
+    {
+      "channel": "honor",
+      "alias": "荣耀",
+      "extraInfo": {
+        "partnerKey": "demo_honor"
+      }
+    }
+  ]
+}
+```
+
+以 `app-signed.apk` 为输入，输出文件名为 `app-signed_荣耀.apk`。包内的渠道标识是 `honor`。`partnerKey` 是应用自定义的字段，请按业务约定替换示例值 `demo_honor`。
+
+已集成 Walle 的 Android 应用可以直接按键名读取扩展信息。
+
+```kotlin
+val channel = WalleChannelReader.getChannel(context) // honor
+val partnerKey = WalleChannelReader.get(context, "partnerKey") // demo_honor
+```
+
+**安全提示**  任何拿到 APK 的人都能读取这些信息。请勿在 `extraInfo` 中存放密码、私钥或访问令牌。
 
 ## 从源码构建
 
