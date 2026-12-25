@@ -1,0 +1,9 @@
+{
+  "channelInfoList": [
+    { "channel": "xiaomi", "alias": "小米" },
+    { "channel": "huawei", "alias": "华为" },
+    { "channel": "oppo", "alias": "OPPO" },
+    { "channel": "vivo" },
+    { "channel": "official", "alias": "官网" }
+  ]
+}

@@ -10,6 +10,12 @@
 
 GitHub 的 **Code → Download ZIP** 下载的是工程源码，不含预编译的应用、第三方运行库、个人证书或业务 APK。
 
+## 多渠道打包 JSON 示例
+
+[下载 channelConfig.json](https://github.com/finnlian/AndroidApkTools/releases/download/v0.0.1/channelConfig.json) · [查看示例文件](examples/channelConfig.json) · [字段说明和输出示例](使用文档.md#多渠道打包)
+
+在「多渠道打包」中选择已通过 v2 签名的 APK、下载的 JSON 文件和输出目录，点击「开始打包」。示例会生成小米、华为、OPPO、vivo 和官网五个渠道包。在「APK 签名」中开启「签名后多渠道打包」也可使用同一份配置。
+
 ## 从源码构建
 
 开发环境为 Apple Silicon Mac、Xcode 和 Flutter macOS 工具链。已在 Flutter 3.35.7、Dart 3.9.2、Xcode 26.6 上验证。
