@@ -2,14 +2,6 @@
 
 面向 Apple Silicon Mac 的 Flutter 桌面应用。APK 签名、签名验证、Walle 多渠道打包和 Keystore 生成各有独立入口。详见[使用文档](使用文档.md)。
 
-## 使用声明
-
-**本项目仅供个人学习使用。** 未经相应权利人许可，不得将本项目的原创代码、文档或应用用于商业用途。
-
-- 仅可处理你有权操作的 APK、证书和密钥。不得擅自修改、重新签名或分发他人应用，不得冒用他人签名身份。
-- [内置的第三方组件](#内置依赖)适用各自的许可条款。本声明不改变这些许可授予的权利或规定的义务。
-- 本工具按现状提供。请在操作前备份原始 APK 和密钥库，妥善保管私钥与密码，并在使用或分发前核验签名。使用者应依法对自己的操作和分发行为负责。
-
 ## 下载使用
 
 [下载 macOS Apple Silicon 版](https://github.com/finnlian/AndroidApkTools/releases/latest/download/AndroidApkTools-macos-arm64.zip) · [发布记录和校验文件](https://github.com/finnlian/AndroidApkTools/releases)
@@ -118,3 +110,11 @@ Xcode 通过 Copy Bundle Resources 将 `Resources/tools` 整体复制到 `Conten
 Walle 原始声明位于 JAR 内的 `META-INF`。内嵌的 org.json 20080701 另附 [JSON License](licenses/JSON-20080701-LICENSE.txt)。打包时会校验工具文件、Android 原始声明和随包许可。
 
 发布包使用 [Amazon Corretto 17.0.21.1.2](https://github.com/corretto/corretto-17/releases/tag/17.0.21.1.2) 的 macOS arm64 版。对应的 [OpenJDK 源码](https://github.com/corretto/corretto-17/archive/refs/tags/17.0.21.1.2.tar.gz) 按 GPLv2 及适用的 Classpath Exception 等条款提供。运行时裁剪参数见 [scripts/prepare_tools.sh](scripts/prepare_tools.sh)，工具校验值见 [scripts/tools.sha256](scripts/tools.sha256)。渠道工具使用 [Walle 1.1.6](https://github.com/Meituan-Dianping/walle/tree/v1.1.6) 官方发行包。
+
+## 使用声明
+
+**本项目仅供个人学习使用。**
+
+- 仅可处理你有权操作的 APK、证书和密钥。不得擅自修改、重新签名或分发他人应用，不得冒用他人签名身份。
+- [内置的第三方组件](https://github.com/finnlian/AndroidApkTools#%E5%86%85%E7%BD%AE%E4%BE%9D%E8%B5%96)适用各自的许可条款。本声明不改变这些许可授予的权利或规定的义务。
+- 本工具按现状提供。请在操作前备份原始 APK 和密钥库，妥善保管私钥与密码，并在使用或分发前核验签名。使用者应依法对自己的操作和分发行为负责。
